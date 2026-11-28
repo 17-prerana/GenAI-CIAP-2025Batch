@@ -41,7 +41,7 @@ const children = [
   body(["Stack: Python and FastAPI on Vercel, PostgreSQL on Supabase (money held as integer paise, Asia/Kolkata time). Each chat message runs one agent turn: (1) a compact context (profile, current budget, month summary) is built from the database; (2) the LLM is called with ",
     b("10 tools"), " (log, edit and delete expenses, set budget, flag regret, summary, history and others); (3) tool calls run in code for the signed-in user only and the context is rebuilt after any change; (4) the final reply goes through a ",
     b("grounding checker"), " that extracts every rupee amount, percentage, day count and phone number and rejects any that is absent from the person’s data, forcing a corrected answer. Each purchase is classified with a short reason, and a correction by the person becomes a stored per-merchant override. Prompts were trimmed by about 23% to fit free-tier token limits without dropping a rule."]),
-  body([b("Testing: "), "700 automated tests, built test-first; a 50-case labelled classification set; a 27-case chat suite for safety, grounding and isolation; and a live attack script against the deployed site (216 of 216 checks passed in the final run)."]),
+  body([b("Testing: "), "709 automated tests, built test-first; a 50-case labelled classification set; a 27-case chat suite for safety, grounding and isolation; and a live attack script against the deployed site (216 of 216 checks passed in the final run)."]),
 
   head("3. API Discussion"),
   bullet([b("LLM APIs (consumed): "), "Google Gemini (2.5-flash-lite, 2.5-flash, 3.1-flash-lite), called directly through its API, and Groq (a different company from xAI’s Grok; it serves openai/gpt-oss-120b, gpt-oss-20b and qwen3.8-27b), both through one OpenAI-compatible chat-completions adapter with function calling. Either can be set as the primary model. A FallbackRouter tries a chain of models, waits once if a limit lifts within 8 seconds, otherwise fails over; optional lists of extra keys rotate across accounts. Free-tier limits shaped the design: Groq 8,000 tokens a minute and 200,000 a day per model, Gemini 20 requests a day per model. If every provider fails, expense logging still works."]),
@@ -57,7 +57,7 @@ const children = [
 
   head("5. Conclusion and Future Scope"),
   body(["The project shows that a free-tier LLM can act as a trustworthy finance coach when the model is limited to understanding language and everything that matters (storage, arithmetic, permissions, number checking) is done by tested code. Limits remain: the number checker proves a figure exists in the person’s data, not that it fits the sentence; Need/Want/Regret is partly subjective (16 of 50 test cases); free quotas suit a demo, not a class; and WhatsApp may need a paid Meta tier."]),
-  body([b("Future scope: "), "bank-statement PDFs and receipt photos (OCR), scheduled nudges from a background worker, email verification and password reset, a free Telegram or Slack channel, multi-currency, and a larger human-labelled classification set with a three-provider comparison."]),
+  body([b("Future scope: "), "bank-statement PDFs and receipt photos (OCR), scheduled nudges from a background worker, email verification, a free Telegram or Slack channel, multi-currency, and a larger human-labelled classification set with a three-provider comparison."]),
 ];
 
 const doc = new Document({
