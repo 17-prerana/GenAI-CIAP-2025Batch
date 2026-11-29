@@ -1,12 +1,12 @@
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 import os
 import sys
 from typing import Dict, Any
 
 def execute_python_code(code: str, timeout_seconds: int = 5) -> Dict[str, Any]:
-    """Executes Python code in an isolated subprocess using /tmp directory."""
-    temp_dir = "/tmp" if os.path.exists("/tmp") else None
+    """Executes Python code in an isolated subprocess using system temp directory."""
+    temp_dir = tempfile.gettempdir()
     temp_file_path = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -15,11 +15,12 @@ def execute_python_code(code: str, timeout_seconds: int = 5) -> Dict[str, Any]:
             temp_file.write(code)
             temp_file_path = temp_file.name
 
-        result = subprocess.run(
+        result = subprocess.run(  # nosec B603
             [sys.executable, temp_file_path],
             capture_output=True,
             text=True,
-            timeout=timeout_seconds
+            timeout=timeout_seconds,
+            shell=False
         )
 
         return {

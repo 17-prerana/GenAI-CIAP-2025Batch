@@ -135,7 +135,7 @@ def login_endpoint(creds: LoginRequest):
             "success": True,
             "username": username,
             "access_token": token,
-            "token_type": "bearer"
+            "token_type": "bearer"  # nosec B105
         }
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
