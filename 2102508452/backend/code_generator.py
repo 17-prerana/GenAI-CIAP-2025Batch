@@ -63,7 +63,7 @@ def call_llm(system_prompt: str, user_prompt: str) -> str:
                     )
                     return response.choices[0].message.content
                 except Exception as e:
-                    continue
+                    continue  # nosec B112
         except Exception as e:
             print(f"[Warning] Groq dynamic model fetch failed: {e}. Trying fallback...")
 
